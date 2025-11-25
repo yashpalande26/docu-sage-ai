@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+    container_name: quotation-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env               # provides GEMINI_API_KEY, DEBUG_SUMMARIZER (optional)
+    volumes:
+      - ./data:/app/data   # persist embeddings & allow sample files
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: ui.Dockerfile
+    container_name: quotation-ui
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://backend:8000   # talk to backend by service name
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,10 @@
+Supplier SteelPro
+Quotation:
+SteelPro supplies industrial fasteners including the 10mm steel bolt (Product ID: SB-10) at $0.68 per unit for orders above 800 units. 
+Smaller quantities are $0.78 per unit. 
+Average delivery time is 14 business days from confirmation. 
+Standard payment terms are Net 30. 
+Recent collaboration data shows 90% on-time delivery, though packaging issues have occasionally caused minor delays.
+
+Internal Note:
+Generally dependable supplier with competitive pricing. Slightly longer lead times but strong customer service.
