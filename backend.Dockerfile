@@ -20,7 +20,7 @@ except Exception as e:
 PY
 
 COPY app ./app
-COPY data/samples ./data/samples
+#COPY data/samples ./data/samples
 RUN mkdir -p /app/data/chroma
 VOLUME ["/app/data"]
 
