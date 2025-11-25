@@ -1,6 +1,0 @@
-Supplier BoltWorks Industrial
-Quotation:
-BoltWorks Industrial supplies 13mm steel bolts (Product ID: SB-13). Pricing is $0.92 per unit for orders over 1,000 units, and $1.05 per unit for smaller orders. Delivery is estimated at 7 calendar days from order confirmation. Standard payment terms are Net 45.
-
-Internal Note:
-Consistent quality and on-time performance (~96%). Low risk, generally responsive on support tickets.

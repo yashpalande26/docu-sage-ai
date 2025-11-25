@@ -6,6 +6,7 @@ from app.agents.extractor import extract_offers
 from app.agents.retriever import RetrieverAgent
 from app.agents.evaluator import EvaluatorAgent
 from app.agents.summarizer import Summarizer
+from app.agents.intent import IntentWeighter
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -15,6 +16,7 @@ vs = VectorStore()
 retriever = RetrieverAgent(vs)
 evaluator = EvaluatorAgent()
 summarizer = Summarizer()
+intent_weighter = IntentWeighter()
 
 
 class QueryBody(BaseModel):
@@ -47,11 +49,24 @@ async def upload(quotation: UploadFile = File(...)):
 @app.post("/query")
 async def query(body: QueryBody):
     desired = _desired_size(body.query)
+
+    # 1) Prefer explicit weights from the client (UI / API caller)
+    raw_weights = getattr(body, "weights", None)
+
+    # 2) If none were provided, ask Gemini to infer them from the query text
+    ai_weights = None
+    if raw_weights is None:
+        ai_weights = intent_weighter.infer_weights(body.query)
+
+    # 3) Final weights used by evaluator
+    final_weights = raw_weights or ai_weights  # if both None -> no weights
+
     constraints = {
         "max_delivery_days": body.max_delivery_days,
-        "weights": getattr(body, "weights", None),
+        "weights": final_weights,
         "desired_size": desired,
     }
+
     retrieved = retriever.retrieve(body.query, k=8, desired_size=desired)
     result = evaluator.evaluate(retrieved, constraints)
 

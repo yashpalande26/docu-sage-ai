@@ -1,6 +1,0 @@
-Supplier QuickFix
-Quotation:
-QuickFix is currently running a promotion on their specialty fastening components. They offer the 10mm steel bolt (Product ID: SB-10) at a discounted rate of $0.75 per unit for orders over 1,000 units. Smaller orders are available at $0.85/unit. Due to high demand, delivery is estimated at 10 business days from order confirmation. Their standard payment terms are Net 45. Historically, our on-time delivery rate with this supplier is 95%.
-
-Internal Note:
-Reliable supplier with great quality and a long record of on-time delivery.
